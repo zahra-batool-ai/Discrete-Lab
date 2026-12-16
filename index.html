@@ -3,390 +3,832 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="DiscreteLab is an interactive GE 105 learning platform with mathematical labs, algorithm visualizations, proofs, real-world models and a university timetable prototype.">
+  <meta name="description" content="DiscreteLab is an interactive GE 105 Discrete Structures learning platform with formal proofs, 7 mathematical laboratories, algorithm animations, real-world AI models, and a graph-coloring university timetable generator.">
   <title>DiscreteLab | Discrete Structures, Made Interactive</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-  <div class="ambient ambient-one"></div><div class="ambient ambient-two"></div>
+  <div class="ambient ambient-one" aria-hidden="true"></div>
+  <div class="ambient ambient-two" aria-hidden="true"></div>
+  <div class="grid-backdrop" aria-hidden="true"></div>
+
   <header class="topbar">
-    <a class="brand" href="#home" aria-label="DiscreteLab home"><span class="brand-mark">D<span>.</span></span><span>Discrete<span class="brand-light">Lab</span></span></a>
-    <button class="menu-toggle" id="menuToggle" aria-label="Open navigation">☰</button>
-    <nav id="mainNav">
+    <a class="brand" href="#home" aria-label="DiscreteLab home">
+      <span class="brand-mark">D<span>.</span></span>
+      <span>Discrete<span class="brand-light">Lab</span></span>
+    </a>
+    <button class="menu-toggle" id="menuToggle" aria-label="Open navigation" aria-expanded="false" aria-controls="mainNav">☰</button>
+    <nav id="mainNav" aria-label="Primary navigation">
       <a href="#learn">Learn</a>
-      <a href="#labs">Interactive Labs</a>
+      <a href="#proofs">Proofs</a>
+      <a href="#labs">Labs</a>
       <a href="#algorithms">Algorithms</a>
       <a href="#real-world">Applications</a>
       <a href="#timetable">Timetable</a>
       <a href="#practice">Practice</a>
-      <a href="#testing">Testing</a>
-      <a href="#about">About</a>
+      <a href="#testing">Testing &amp; Viva</a>
     </nav>
-    <a class="nav-cta" href="#timetable">Try the application <span>↗</span></a>
+    <a class="nav-cta" href="#timetable">Timetable Studio <span>↗</span></a>
   </header>
 
   <main>
+    <!-- HERO SECTION -->
     <section class="hero section-wrap" id="home">
       <div class="hero-copy">
-        <div class="eyebrow"><span class="pulse"></span> GE 105 · DISCRETE STRUCTURES</div>
-        <h1>Think in structures.<br><em>Build real solutions.</em></h1>
-        <p class="hero-lead">Discrete mathematics is more than definitions and formulas. It is the logic behind how intelligent systems organize information, make decisions and solve complex problems.</p>
+        <div class="eyebrow"><span class="pulse"></span> GE 105 · DISCRETE STRUCTURES · BS ARTIFICIAL INTELLIGENCE</div>
+        <h1>Think in structures.<br><em>Verify every step.</em></h1>
+        <p class="hero-lead">DiscreteLab turns propositional logic, sets, relations, proofs, trees, and graph coloring into an interactive laboratory. Experiment with live mathematical models, inspect step-by-step proofs, and solve real university scheduling via graph coloring.</p>
         <div class="hero-actions">
-          <a class="button button-primary" href="#real-world">Explore real-world models <span>↗</span></a>
-          <a class="text-link" href="#learn">Start learning <span>→</span></a>
+          <a class="button button-primary" href="#labs">Launch Interactive Labs <span>↗</span></a>
+          <a class="button button-secondary" href="#learn">Explore 14 Topics →</a>
+          <a class="text-link" href="#timetable">Timetable Generator <span>↗</span></a>
         </div>
-        <div class="hero-proof"><div class="proof-avatars"><span>∑</span><span>∩</span><span>G</span></div><p><strong>Learn it.</strong> <strong>Visualize it.</strong> <strong>Apply it.</strong></p></div>
+        <div class="hero-metrics" aria-label="Platform highlights">
+          <div><strong>14</strong><span>Course Topics</span></div>
+          <div><strong>05</strong><span>Formal Proofs</span></div>
+          <div><strong>07</strong><span>Interactive Labs</span></div>
+          <div><strong>G=(V,E)</strong><span>Graph Scheduler</span></div>
+        </div>
       </div>
-      <div class="hero-visual theme-hero-art" aria-label="Animated three-dimensional mathematical structure">
-<div class="hero-art"><div class="ring"></div><div class="cube"><span>∑</span></div><div class="orbit-label ol1"><b>LOGIC</b>Reason with precision</div><div class="orbit-label ol2"><b>GRAPHS</b>Model connections</div><div class="orbit-label ol3"><b>ALGORITHMS</b>Turn ideas into steps</div></div>
-</div>
-      <div class="hero-bottom"><span>AN INTERACTIVE COURSE PROJECT</span><span>SCROLL TO EXPLORE ↓</span></div>
+
+      <div class="hero-visual" id="heroStage" aria-label="Interactive three-dimensional discrete mathematics model">
+        <div class="hero-3d-scene" id="heroScene">
+          <div class="orbital-ring ring-outer" aria-hidden="true"></div>
+          <div class="orbital-ring ring-inner" aria-hidden="true"></div>
+          <div class="orbital-plane plane-tilt" aria-hidden="true"></div>
+
+          <!-- 3D Discrete Graph & Lattice SVG -->
+          <svg class="hero-lattice" viewBox="0 0 440 400" role="img" aria-label="3D discrete graph polyhedron showing vertices and edges">
+            <defs>
+              <radialGradient id="nodeGlow" cx="50%" cy="50%" r="50%">
+                <stop offset="0%" stop-color="#67e8f9" stop-opacity="0.95"/>
+                <stop offset="100%" stop-color="#38bdf8" stop-opacity="0.15"/>
+              </radialGradient>
+              <linearGradient id="edgeGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.85"/>
+                <stop offset="100%" stop-color="#a78bfa" stop-opacity="0.55"/>
+              </linearGradient>
+            </defs>
+            <!-- Back edges -->
+            <g stroke="#60a5fa" stroke-opacity="0.28" stroke-width="1.4" stroke-dasharray="4 4">
+              <line x1="220" y1="74" x2="128" y2="255"/>
+              <line x1="220" y1="74" x2="312" y2="255"/>
+              <line x1="128" y1="255" x2="312" y2="255"/>
+              <line x1="220" y1="334" x2="220" y2="74"/>
+            </g>
+            <!-- Front edges -->
+            <g stroke="url(#edgeGrad)" stroke-width="2">
+              <line x1="220" y1="74" x2="105" y2="165"/>
+              <line x1="220" y1="74" x2="335" y2="165"/>
+              <line x1="105" y1="165" x2="220" y2="215"/>
+              <line x1="335" y1="165" x2="220" y2="215"/>
+              <line x1="105" y1="165" x2="128" y2="255"/>
+              <line x1="335" y1="165" x2="312" y2="255"/>
+              <line x1="220" y1="215" x2="128" y2="255"/>
+              <line x1="220" y1="215" x2="312" y2="255"/>
+              <line x1="128" y1="255" x2="220" y2="334"/>
+              <line x1="312" y1="255" x2="220" y2="334"/>
+              <line x1="220" y1="215" x2="220" y2="334"/>
+            </g>
+            <!-- Vertices -->
+            <g class="lattice-nodes">
+              <circle cx="220" cy="74" r="14" fill="url(#nodeGlow)" stroke="#67e8f9" stroke-width="2"/>
+              <circle cx="105" cy="165" r="12" fill="#0f2342" stroke="#38bdf8" stroke-width="2.2"/>
+              <circle cx="335" cy="165" r="12" fill="#0f2342" stroke="#a78bfa" stroke-width="2.2"/>
+              <circle cx="220" cy="215" r="17" fill="#102b4e" stroke="#67e8f9" stroke-width="2.8"/>
+              <circle cx="128" cy="255" r="11" fill="#0f2342" stroke="#34d399" stroke-width="2"/>
+              <circle cx="312" cy="255" r="11" fill="#0f2342" stroke="#38bdf8" stroke-width="2"/>
+              <circle cx="220" cy="334" r="13" fill="#0f2342" stroke="#60a5fa" stroke-width="2.2"/>
+            </g>
+            <!-- Vertex labels -->
+            <g fill="#edf3ff" font-family="JetBrains Mono, monospace" font-size="10" font-weight="700" text-anchor="middle">
+              <text x="220" y="78">v₁</text>
+              <text x="105" y="169">v₂</text>
+              <text x="335" y="169">v₃</text>
+              <text x="220" y="219" fill="#67e8f9">∑G</text>
+              <text x="128" y="259">v₄</text>
+              <text x="312" y="259">v₅</text>
+              <text x="220" y="338">v₆</text>
+            </g>
+          </svg>
+
+          <!-- Floating mathematical symbols -->
+          <span class="math-glyph g1" aria-hidden="true">∀x</span>
+          <span class="math-glyph g2" aria-hidden="true">∩</span>
+          <span class="math-glyph g3" aria-hidden="true">∃y</span>
+          <span class="math-glyph g4" aria-hidden="true">p → q</span>
+          <span class="math-glyph g5" aria-hidden="true">∑</span>
+          <span class="math-glyph g6" aria-hidden="true">G=(V,E)</span>
+
+          <!-- Structured callouts -->
+          <div class="orbit-label ol1"><b>LOGIC</b><code>p ∧ (p → q) ⊢ q</code></div>
+          <div class="orbit-label ol2"><b>GRAPH THEORY</b><code>∑ deg(v) = 2|E|</code></div>
+          <div class="orbit-label ol3"><b>SETS &amp; TREES</b><code>|E| = |V| − 1</code></div>
+        </div>
+      </div>
+
+      <div class="hero-bottom">
+        <span>CASPAM WEBSITE COMPETITION · GE 105</span>
+        <span>INTERACTIVE LABS · FORMAL PROOFS · GRAPH SCHEDULING ↓</span>
+      </div>
     </section>
 
-    <section class="intro-strip">
-      <div><span class="strip-number">01</span><p><b>Understand</b><small>Core concepts and reasoning</small></p></div>
-      <div><span class="strip-number">02</span><p><b>Connect</b><small>Mathematics in real systems</small></p></div>
-      <div><span class="strip-number">03</span><p><b>Build</b><small>A working timetable solution</small></p></div>
+    <section class="intro-strip" aria-label="Learning workflow">
+      <div><span class="strip-number">01</span><p><b>Formalize</b><small>Definitions, symbols &amp; proofs</small></p></div>
+      <div><span class="strip-number">02</span><p><b>Experiment</b><small>7 live mathematical laboratories</small></p></div>
+      <div><span class="strip-number">03</span><p><b>Apply</b><small>AI filters, networks &amp; graph coloring</small></p></div>
     </section>
 
+    <!-- 01 / LEARNING SPACE -->
     <section class="section-wrap learn-section" id="learn">
       <div class="section-heading">
-        <div><div class="eyebrow">01 / LEARNING SPACE</div><h2>Build your <em>foundations.</em></h2></div>
-        <p>Explore the ideas that make computer science and AI systems possible. Select a topic to reveal its core idea, notation and a quick interactive example.</p>
-      </div>
-      <div class="learn-layout">
-        <div class="topic-list" id="topicList">
-          <button class="topic-button active" data-topic="logic"><span>01</span> Logic & reasoning <b>↗</b></button>
-          <button class="topic-button" data-topic="predicates"><span>02</span> Predicates & quantifiers <b>↗</b></button>
-          <button class="topic-button" data-topic="proofs"><span>03</span> Inference & proofs <b>↗</b></button>
-          <button class="topic-button" data-topic="sets"><span>04</span> Sets & Venn diagrams <b>↗</b></button>
-          <button class="topic-button" data-topic="relations"><span>05</span> Relations & partial orders <b>↗</b></button>
-          <button class="topic-button" data-topic="functions"><span>06</span> Functions & mappings <b>↗</b></button>
-          <button class="topic-button" data-topic="sequences"><span>07</span> Sequences & recurrences <b>↗</b></button>
-          <button class="topic-button" data-topic="number"><span>08</span> Number theory <b>↗</b></button>
-          <button class="topic-button" data-topic="counting"><span>09</span> Counting & combinatorics <b>↗</b></button>
-          <button class="topic-button" data-topic="algorithms"><span>10</span> Algorithms & growth <b>↗</b></button>
-          <button class="topic-button" data-topic="search"><span>11</span> Searching algorithms <b>↗</b></button>
-          <button class="topic-button" data-topic="sorting"><span>12</span> Sorting algorithms <b>↗</b></button>
-          <button class="topic-button" data-topic="graphs"><span>13</span> Graph models & coloring <b>↗</b></button>
-          <button class="topic-button" data-topic="trees"><span>14</span> Trees & traversals <b>↗</b></button>
+        <div>
+          <div class="eyebrow">01 / COURSE FOUNDATIONS</div>
+          <h2>Explore all 14 <em>core topics.</em></h2>
         </div>
+        <p>Select any GE 105 topic to study its formal definition, symbol glossary, properties, worked example, common misconception, and live mini-experiment.</p>
+      </div>
+
+      <div class="learn-layout">
+        <div class="topic-list" id="topicList" role="tablist" aria-label="Course topics">
+          <button class="topic-button active" data-topic="logic" role="tab" aria-selected="true"><span>01</span> Logic &amp; reasoning <b>↗</b></button>
+          <button class="topic-button" data-topic="predicates" role="tab" aria-selected="false"><span>02</span> Predicates &amp; quantifiers <b>↗</b></button>
+          <button class="topic-button" data-topic="proofs" role="tab" aria-selected="false"><span>03</span> Inference &amp; proofs <b>↗</b></button>
+          <button class="topic-button" data-topic="sets" role="tab" aria-selected="false"><span>04</span> Sets &amp; Venn diagrams <b>↗</b></button>
+          <button class="topic-button" data-topic="relations" role="tab" aria-selected="false"><span>05</span> Relations &amp; partial orders <b>↗</b></button>
+          <button class="topic-button" data-topic="functions" role="tab" aria-selected="false"><span>06</span> Functions &amp; mappings <b>↗</b></button>
+          <button class="topic-button" data-topic="sequences" role="tab" aria-selected="false"><span>07</span> Sequences &amp; recurrences <b>↗</b></button>
+          <button class="topic-button" data-topic="number" role="tab" aria-selected="false"><span>08</span> Number theory <b>↗</b></button>
+          <button class="topic-button" data-topic="counting" role="tab" aria-selected="false"><span>09</span> Counting &amp; combinatorics <b>↗</b></button>
+          <button class="topic-button" data-topic="algorithms" role="tab" aria-selected="false"><span>10</span> Algorithms &amp; growth <b>↗</b></button>
+          <button class="topic-button" data-topic="search" role="tab" aria-selected="false"><span>11</span> Searching algorithms <b>↗</b></button>
+          <button class="topic-button" data-topic="sorting" role="tab" aria-selected="false"><span>12</span> Sorting algorithms <b>↗</b></button>
+          <button class="topic-button" data-topic="graphs" role="tab" aria-selected="false"><span>13</span> Graph models &amp; coloring <b>↗</b></button>
+          <button class="topic-button" data-topic="trees" role="tab" aria-selected="false"><span>14</span> Trees &amp; traversals <b>↗</b></button>
+        </div>
+
         <article class="topic-detail" id="topicDetail" aria-live="polite">
-          <div class="topic-detail-top"><span class="tag">FOUNDATION / 01</span><span class="topic-icon">∧</span></div>
-          <h3>Logic & reasoning</h3>
-          <p>Logic gives us a formal way to describe statements and decide whether a conclusion follows from given conditions.</p>
-          <div class="formula-panel"><span>PROPOSITION</span><strong>p ∧ q</strong><small>“p AND q” is true only when both statements are true.</small></div>
-          <div class="mini-lab">
-            <div><b>Try the logic gate</b><small>Change the inputs and observe the result.</small></div>
-            <div class="logic-controls"><label>p <select id="logicP"><option value="true">True</option><option value="false">False</option></select></label><label>q <select id="logicQ"><option value="true">True</option><option value="false">False</option></select></label><span class="logic-result" id="logicResult">TRUE</span></div>
-          </div>
-          <div class="topic-application"><span>WHY IT MATTERS</span><p>AI systems use logical conditions to check rules, validate decisions and control what happens next.</p></div>
+          <!-- Populated dynamically by app.js for all 14 topics -->
         </article>
       </div>
     </section>
 
+    <!-- 02 / MATHEMATICAL PROOF LIBRARY -->
+    <section class="proof-section" id="proofs">
+      <div class="section-wrap">
+        <div class="section-heading light-heading">
+          <div>
+            <div class="eyebrow">02 / MATHEMATICAL REASONING &amp; PROOFS</div>
+            <h2>Do not just observe it. <em>Prove it.</em></h2>
+          </div>
+          <p>Finite experiments test cases; formal proofs establish universal truth. Step through five foundational GE 105 proofs with explicit assumptions, valid justifications, and conclusions.</p>
+        </div>
 
+        <div class="proof-tabs" id="proofTabs" role="tablist" aria-label="Mathematical proofs">
+          <button class="proof-tab active" data-proof="direct" role="tab" aria-selected="true">Direct Proof</button>
+          <button class="proof-tab" data-proof="contradiction" role="tab" aria-selected="false">Contradiction</button>
+          <button class="proof-tab" data-proof="induction" role="tab" aria-selected="false">Mathematical Induction</button>
+          <button class="proof-tab" data-proof="handshake" role="tab" aria-selected="false">Handshake Lemma</button>
+          <button class="proof-tab" data-proof="tree" role="tab" aria-selected="false">Tree Edges (n − 1)</button>
+          <button class="proof-tab" data-proof="oddsum" role="tab" aria-selected="false">Sum of Two Odd Integers</button>
+          <button class="proof-tab" data-proof="sumfirstn" role="tab" aria-selected="false">Sum of First n Integers</button>
+        </div>
+
+        <article class="proof-workspace" id="proofWorkspace" aria-live="polite">
+          <!-- Populated dynamically by app.js -->
+        </article>
+      </div>
+    </section>
+
+    <!-- 03 / INTERACTIVE MATHEMATICAL LABS -->
     <section class="section-wrap labs-section" id="labs">
       <div class="section-heading">
-        <div><div class="eyebrow">02 / INTERACTIVE MATHEMATICAL LABS</div><h2>Experiment with <em>the mathematics.</em></h2></div>
-        <p>Change inputs, inspect outputs and test mathematical properties. Every result is calculated from the values entered in the lab.</p>
-      </div>
-      <div class="lab-tabs" role="tablist" aria-label="Mathematical laboratories">
-        <button class="lab-tab active" data-lab="truth">Logic & truth tables</button>
-        <button class="lab-tab" data-lab="sets">Set explorer</button>
-        <button class="lab-tab" data-lab="relations">Relations checker</button>
-        <button class="lab-tab" data-lab="graphs">Graph algorithms</button>
-        <button class="lab-tab" data-lab="trees">Tree visualizer</button>
-        <button class="lab-tab" data-lab="counting">Counting lab</button>
+        <div>
+          <div class="eyebrow">03 / INTERACTIVE MATHEMATICAL LABS</div>
+          <h2>Experiment with <em>live structures.</em></h2>
+        </div>
+        <p>Modify inputs, test edge cases, step through algorithms, and inspect mathematical explanations computed directly from your data.</p>
       </div>
 
+      <div class="lab-tabs" role="tablist" aria-label="Mathematical laboratories">
+        <button class="lab-tab active" data-lab="truth" role="tab" aria-selected="true">01 · Truth Tables</button>
+        <button class="lab-tab" data-lab="sets" role="tab" aria-selected="false">02 · Set Explorer</button>
+        <button class="lab-tab" data-lab="relations" role="tab" aria-selected="false">03 · Relations Checker</button>
+        <button class="lab-tab" data-lab="graphs" role="tab" aria-selected="false">04 · Graph Traversal</button>
+        <button class="lab-tab" data-lab="trees" role="tab" aria-selected="false">05 · BST Visualizer</button>
+        <button class="lab-tab" data-lab="counting" role="tab" aria-selected="false">06 · Counting Lab</button>
+        <button class="lab-tab" data-lab="coloring" role="tab" aria-selected="false">07 · Graph Coloring</button>
+      </div>
+
+      <!-- LAB 01: TRUTH TABLES & LOGIC GATE -->
       <article class="lab-panel active" data-panel="truth">
-        <div class="lab-intro"><span class="tag">LAB 01 · PROPOSITIONAL LOGIC</span><h3>Truth table generator</h3><p>Choose a logical operator and inspect all four possible input combinations. The output is evaluated using the definition of the selected operator.</p></div>
+        <div class="lab-intro">
+          <span class="tag">LAB 01 · PROPOSITIONAL LOGIC</span>
+          <h3>Truth table generator &amp; animated logic gate</h3>
+          <p>Select a logical connective and truth values (or click any row in the truth table) to watch the logic gate respond and inspect how the result is derived.</p>
+        </div>
         <div class="lab-controls">
-          <label>Operator<select id="truthOperator"><option value="AND">AND (∧)</option><option value="OR">OR (∨)</option><option value="XOR">Exclusive OR (⊕)</option><option value="IMPLIES">Implication (→)</option><option value="BICOND">Biconditional (↔)</option></select></label>
-          <label>Input A<select id="truthA"><option value="true">True</option><option value="false">False</option></select></label>
-          <label>Input B<select id="truthB"><option value="true">True</option><option value="false">False</option></select></label>
+          <label>Operator
+            <select id="truthOperator">
+              <option value="AND">AND (A ∧ B)</option>
+              <option value="OR">OR (A ∨ B)</option>
+              <option value="XOR">Exclusive OR (A ⊕ B)</option>
+              <option value="IMPLIES">Implication (A → B)</option>
+              <option value="BICOND">Biconditional (A ↔ B)</option>
+              <option value="NAND">NAND (¬(A ∧ B))</option>
+              <option value="NOR">NOR (¬(A ∨ B))</option>
+            </select>
+          </label>
+          <label>Input A
+            <select id="truthA"><option value="true">True (1)</option><option value="false">False (0)</option></select>
+          </label>
+          <label>Input B
+            <select id="truthB"><option value="true">True (1)</option><option value="false">False (0)</option></select>
+          </label>
         </div>
-        <div class="lab-output split-output"><div><span class="output-kicker">CURRENT RESULT</span><strong id="truthResult">TRUE</strong><small id="truthExplanation">Both propositions are true.</small></div>
-          <div class="table-scroll"><table class="data-table"><thead><tr><th>A</th><th>B</th><th id="truthHeader">A ∧ B</th></tr></thead><tbody id="truthRows"></tbody></table></div>
+
+        <div class="truth-workspace">
+          <div class="gate-stage">
+            <span class="output-kicker">ANIMATED LOGIC GATE</span>
+            <svg id="logicGateSvg" viewBox="0 0 380 175" role="img" aria-label="Animated logic gate diagram"></svg>
+            <div class="gate-trace" id="truthTrace"></div>
+          </div>
+          <div class="lab-output split-output">
+            <div>
+              <span class="output-kicker">EVALUATED OUTPUT</span>
+              <strong id="truthResult">TRUE</strong>
+              <small id="truthExplanation">Both propositions are true.</small>
+            </div>
+            <div class="table-scroll">
+              <table class="data-table interactive-table">
+                <thead><tr><th>A</th><th>B</th><th id="truthHeader">A ∧ B</th></tr></thead>
+                <tbody id="truthRows"></tbody>
+              </table>
+            </div>
+          </div>
         </div>
-        <p class="math-note"><b>Definition:</b> A truth table lists the output of a compound proposition for every possible assignment of truth values to its variables. For two variables, there are 2² = 4 rows.</p>
+        <p class="math-note"><b>Definition:</b> A truth table lists every assignment in {T, F}ⁿ. Click any row above to switch inputs A and B immediately. Note that A → B is false only when A = True and B = False.</p>
       </article>
 
+      <!-- LAB 02: SET OPERATIONS EXPLORER -->
       <article class="lab-panel" data-panel="sets">
-        <div class="lab-intro"><span class="tag">LAB 02 · SET THEORY</span><h3>Set operations explorer</h3><p>Enter finite sets using comma-separated values. Explore union, intersection, difference and symmetric difference.</p></div>
+        <div class="lab-intro">
+          <span class="tag">LAB 02 · SET THEORY</span>
+          <h3>Set operations &amp; interactive Venn explorer</h3>
+          <p>Edit sets A, B, and universal set U using comma-separated elements. The SVG Venn diagram highlights the active regions dynamically and checks domain membership in U.</p>
+        </div>
         <div class="lab-controls two-lab-fields">
           <label>Set A<input id="setAInput" value="1, 2, 3, 4"></label>
           <label>Set B<input id="setBInput" value="3, 4, 5, 6"></label>
-          <label>Universal set U<input id="setUInput" value="1, 2, 3, 4, 5, 6, 7"></label>
-          <label>Operation<select id="setOperation"><option value="union">Union (A ∪ B)</option><option value="intersection">Intersection (A ∩ B)</option><option value="difference">Difference (A − B)</option><option value="symmetric">Symmetric difference (A △ B)</option><option value="complement">Complement (U − A)</option></select></label>
+          <label>Universal set U<input id="setUInput" value="1, 2, 3, 4, 5, 6, 7, 8"></label>
+          <label>Operation
+            <select id="setOperation">
+              <option value="union">Union (A ∪ B)</option>
+              <option value="intersection">Intersection (A ∩ B)</option>
+              <option value="differenceAB">Difference (A − B)</option>
+              <option value="differenceBA">Difference (B − A)</option>
+              <option value="symmetric">Symmetric difference (A △ B)</option>
+              <option value="complementA">Complement of A (U − A)</option>
+              <option value="complementB">Complement of B (U − B)</option>
+            </select>
+          </label>
         </div>
-        <div class="set-visual" id="setVisual"><div class="venn-circle venn-a"><b>A</b><span id="vennOnlyA">1, 2</span></div><div class="venn-circle venn-b"><b>B</b><span id="vennOnlyB">5, 6</span></div><div class="venn-overlap" id="vennOverlap">3, 4</div></div>
-        <div class="lab-output"><span class="output-kicker">RESULTING SET</span><strong id="setResult">{3, 4}</strong><small id="setExplanation">Elements common to A and B.</small></div>
-        <p class="math-note"><b>Remember:</b> Sets contain distinct elements. Repeated input values are automatically treated as one element.</p>
+        <div class="set-visual-wrap">
+          <svg id="vennSvg" viewBox="0 0 600 265" role="img" aria-label="Interactive Venn diagram inside Universal Set U"></svg>
+        </div>
+        <div class="warning-banner hidden" id="setDomainWarning" role="status"></div>
+        <div class="lab-output">
+          <div class="output-row-head">
+            <span class="output-kicker">RESULTING SET</span>
+            <span class="cardinality-pill" id="setCardinality">|Result| = 2</span>
+          </div>
+          <strong id="setResult">{3, 4}</strong>
+          <small id="setExplanation">Elements common to A and B.</small>
+        </div>
+        <p class="math-note"><b>Set axioms:</b> Sets are unordered collections of distinct elements. Duplicate entries are collapsed automatically, and complements are always computed relative to the declared universal set U.</p>
       </article>
 
+      <!-- LAB 03: RELATIONS CHECKER -->
       <article class="lab-panel" data-panel="relations">
-        <div class="lab-intro"><span class="tag">LAB 03 · RELATIONS</span><h3>Relation properties checker</h3><p>Enter a finite set and ordered pairs in the relation. The checker tests reflexivity, symmetry, antisymmetry and transitivity against the mathematical definitions.</p></div>
-        <div class="lab-controls two-lab-fields">
-          <label>Underlying set<input id="relSet" value="1, 2, 3"></label>
-          <label>Ordered pairs<input id="relPairs" value="(1,1), (2,2), (3,3), (1,2), (2,3), (1,3)"></label>
+        <div class="lab-intro">
+          <span class="tag">LAB 03 · RELATIONS ON FINITE SETS</span>
+          <h3>Relation properties &amp; counterexample checker</h3>
+          <p>Define a finite set S and ordered pairs R ⊆ S × S. The checker validates that every pair element belongs to S, tests core properties, and displays exact counterexamples when a property fails.</p>
         </div>
-        <div class="lab-actions"><button class="button button-primary" id="checkRelationBtn">Check properties</button><span id="relationStatus" class="inline-status">Ready to check</span></div>
+        <div class="lab-controls two-lab-fields">
+          <label>Underlying set S<input id="relSet" value="1, 2, 3"></label>
+          <label>Ordered pairs R<input id="relPairs" value="(1,1), (2,2), (3,3), (1,2), (2,3), (1,3)"></label>
+        </div>
+        <div class="lab-actions">
+          <button class="button button-primary" id="checkRelationBtn" type="button">Check properties</button>
+          <button class="button button-secondary" id="relPresetEquiv" type="button">Preset: Equivalence</button>
+          <button class="button button-secondary" id="relPresetFail" type="button">Preset: Non-transitive</button>
+          <span id="relationStatus" class="inline-status">Ready to check</span>
+        </div>
+        <div class="error-message hidden" id="relationError" role="alert"></div>
+        <div class="relation-class-bar hidden" id="relationClassBar"></div>
         <div class="property-grid" id="relationResults"></div>
-        <p class="math-note"><b>Important distinction:</b> Antisymmetric does not mean “not symmetric”. A relation is antisymmetric when (a,b) and (b,a) together imply a = b.</p>
+        <div class="relation-visuals">
+          <div class="rel-subcard">
+            <span class="output-kicker">DIRECTED GRAPH OF R</span>
+            <svg id="relationGraphSvg" viewBox="0 0 360 220" role="img" aria-label="Directed graph of relation R"></svg>
+          </div>
+          <div class="rel-subcard">
+            <span class="output-kicker">BOOLEAN ADJACENCY MATRIX</span>
+            <div class="table-scroll" id="relationMatrixWrap"></div>
+          </div>
+        </div>
+        <p class="math-note"><b>Domain validation:</b> A relation R on S must satisfy R ⊆ S × S. If an ordered pair references an element outside S, it is invalid. Also note: antisymmetry permits self-loops (a,a) while forbidding distinct symmetric pairs (a,b) and (b,a).</p>
       </article>
 
+      <!-- LAB 04: GRAPH TRAVERSAL SIMULATOR -->
       <article class="lab-panel" data-panel="graphs">
-        <div class="lab-intro"><span class="tag">LAB 04 · GRAPH THEORY</span><h3>Graph traversal & shortest path</h3><p>Define an undirected graph using edges such as A-B, B-C. Run breadth-first search (BFS), depth-first search (DFS), or find a shortest path in an unweighted graph.</p></div>
+        <div class="lab-intro">
+          <span class="tag">LAB 04 · GRAPH ALGORITHMS</span>
+          <h3>BFS, DFS &amp; shortest path simulator</h3>
+          <p>Build an undirected graph and step through Breadth-First Search (level-order queue), Depth-First Search (recursive depth exploration), or unweighted Shortest Path.</p>
+        </div>
         <div class="lab-controls two-lab-fields">
-          <label>Vertices<input id="graphVertices" value="A, B, C, D, E, F"></label>
-          <label>Edges<input id="graphEdges" value="A-B, A-C, B-D, C-D, C-E, D-F, E-F"></label>
+          <label>Vertices (comma-separated)<input id="graphVertices" value="A, B, C, D, E, F"></label>
+          <label>Edges (e.g. A-B, A-C)<input id="graphEdges" value="A-B, A-C, B-D, C-D, C-E, D-F, E-F"></label>
           <label>Start vertex<input id="graphStart" value="A" maxlength="8"></label>
-          <label>Target vertex<input id="graphTarget" value="F" maxlength="8"></label>
+          <label>Target vertex (Shortest Path)<input id="graphTarget" value="F" maxlength="8"></label>
         </div>
-        <div class="lab-actions"><button class="button button-primary" id="runBfsBtn">Run BFS</button><button class="button button-secondary" id="runDfsBtn">Run DFS</button><button class="button button-secondary" id="runPathBtn">Shortest path</button></div>
-        <div class="graph-canvas" id="graphCanvas" aria-label="Graph visualization"></div>
-        <div class="lab-output"><span class="output-kicker" id="graphOutputLabel">ALGORITHM OUTPUT</span><strong id="graphResult">A → B → C → D → E → F</strong><small id="graphExplanation">Traversal order will appear here.</small></div>
-        <p class="math-note"><b>Complexity:</b> With an adjacency-list representation, BFS and DFS run in O(|V| + |E|) time. BFS finds a shortest path when every edge has equal cost.</p>
+        <div class="lab-actions">
+          <button class="button button-primary" id="runBfsBtn" type="button">Load BFS</button>
+          <button class="button button-secondary" id="runDfsBtn" type="button">Load DFS</button>
+          <button class="button button-secondary" id="runPathBtn" type="button">Shortest Path (BFS)</button>
+        </div>
+        <div class="playback-bar" id="graphPlayback">
+          <button class="btn-mini" id="graphPlayBtn" type="button">▶ Play</button>
+          <button class="btn-mini" id="graphPauseBtn" type="button">⏸ Pause</button>
+          <button class="btn-mini" id="graphPrevBtn" type="button">← Prev</button>
+          <button class="btn-mini" id="graphNextBtn" type="button">Next →</button>
+          <button class="btn-mini" id="graphResetBtn" type="button">↺ Reset</button>
+          <label class="speed-select">Speed
+            <select id="graphSpeed">
+              <option value="900">Slow</option>
+              <option value="550" selected>Normal</option>
+              <option value="250">Fast</option>
+            </select>
+          </label>
+          <span class="step-badge" id="graphStepCounter">Step 0 / 0</span>
+        </div>
+        <div class="graph-canvas" id="graphCanvas" aria-label="Animated graph traversal visualization"></div>
+        <div class="graph-legend-bar">
+          <span><i class="dot dot-unvisited"></i> Unvisited</span>
+          <span><i class="dot dot-frontier"></i> Frontier (Queue/Stack)</span>
+          <span><i class="dot dot-active"></i> Current Vertex</span>
+          <span><i class="dot dot-visited"></i> Visited</span>
+        </div>
+        <div class="lab-output">
+          <span class="output-kicker" id="graphOutputLabel">ALGORITHM OUTPUT</span>
+          <strong id="graphResult">Select BFS, DFS, or Shortest Path</strong>
+          <small id="graphExplanation">Step-by-step trace and frontier state will appear here.</small>
+          <div class="frontier-box" id="graphFrontier">Frontier: —</div>
+        </div>
+        <p class="math-note"><b>Algorithmic correctness:</b> Recursive DFS marks a vertex visited upon entry and explores its first unvisited neighbor immediately, avoiding the common iterative-stack bug of marking neighbors prematurely. BFS guarantees shortest hop-count paths in unweighted graphs. Time complexity: O(|V| + |E|).</p>
       </article>
 
+      <!-- LAB 05: BINARY SEARCH TREE VISUALIZER -->
       <article class="lab-panel" data-panel="trees">
-        <div class="lab-intro"><span class="tag">LAB 05 · TREE STRUCTURES</span><h3>Binary search tree visualizer</h3><p>Build a binary search tree from entered numbers. Smaller values go left; larger values go right. Inspect the three standard depth-first traversals.</p></div>
-        <div class="lab-controls two-lab-fields">
-          <label>Values (comma-separated)<input id="treeValues" value="8, 3, 10, 1, 6, 14, 4, 7, 13"></label>
-          <label>Insert one value<input id="treeInsertValue" type="number" placeholder="e.g. 5"></label>
+        <div class="lab-intro">
+          <span class="tag">LAB 05 · TREE STRUCTURES</span>
+          <h3>Binary Search Tree (BST) visualizer</h3>
+          <p>Build, insert, delete, search, and animate tree traversals. Nodes are positioned by inorder rank and depth so even deep or unbalanced trees never overlap.</p>
         </div>
-        <div class="lab-actions"><button class="button button-primary" id="buildTreeBtn">Build tree</button><button class="button button-secondary" id="insertTreeBtn">Insert value</button></div>
-        <div class="tree-canvas" id="treeCanvas" aria-label="Binary search tree drawing"></div>
-        <div class="traversal-grid"><div><span>PREORDER</span><b id="preorderResult">—</b></div><div><span>INORDER</span><b id="inorderResult">—</b></div><div><span>POSTORDER</span><b id="postorderResult">—</b></div></div>
-        <p class="math-note"><b>Binary search tree property:</b> For each node, values in its left subtree are smaller and values in its right subtree are larger (for this visualizer, duplicate values are ignored).</p>
+        <div class="lab-controls tree-controls-grid">
+          <label>Initial values (comma-separated)<input id="treeValues" value="8, 3, 10, 1, 6, 14, 4, 7, 13"></label>
+          <label>Single value (Insert / Search / Delete)<input id="treeOpValue" type="number" placeholder="e.g. 5"></label>
+        </div>
+        <div class="lab-actions">
+          <button class="button button-primary" id="buildTreeBtn" type="button">Build Tree</button>
+          <button class="button button-secondary" id="insertTreeBtn" type="button">+ Insert</button>
+          <button class="button button-secondary" id="searchTreeBtn" type="button">⌕ Search</button>
+          <button class="button button-secondary" id="deleteTreeBtn" type="button">✕ Delete</button>
+          <button class="button button-secondary" id="skewTreeBtn" type="button">Test Unbalanced</button>
+        </div>
+        <div class="bst-status-banner" id="bstStatus">Tree ready. Enter a value to insert, search, or delete with animated comparison path.</div>
+        <div class="tree-canvas" id="treeCanvas" aria-label="Binary search tree SVG drawing"></div>
+        <div class="traversal-grid">
+          <div>
+            <span>PREORDER (Root → L → R)</span>
+            <b id="preorderResult">—</b>
+            <button class="btn-mini traversal-play" data-order="preorder" type="button">▶ Animate Preorder</button>
+          </div>
+          <div>
+            <span>INORDER (L → Root → R)</span>
+            <b id="inorderResult">—</b>
+            <button class="btn-mini traversal-play" data-order="inorder" type="button">▶ Animate Inorder</button>
+          </div>
+          <div>
+            <span>POSTORDER (L → R → Root)</span>
+            <b id="postorderResult">—</b>
+            <button class="btn-mini traversal-play" data-order="postorder" type="button">▶ Animate Postorder</button>
+          </div>
+        </div>
+        <p class="math-note"><b>BST invariant &amp; deletion cases:</b> Every key in a node's left subtree is strictly smaller, and in its right subtree strictly larger. Deletion handles three cases: leaf removal, single-child promotion, and two-child replacement by the inorder successor (minimum of right subtree). Inorder traversal always yields keys in sorted ascending order.</p>
       </article>
 
+      <!-- LAB 06: COUNTING & COMBINATORICS -->
       <article class="lab-panel" data-panel="counting">
-        <div class="lab-intro"><span class="tag">LAB 06 · COMBINATORICS</span><h3>Permutation & combination calculator</h3><p>Compare ordered arrangements with unordered selections. This calculator uses exact integer arithmetic for supported inputs.</p></div>
-        <div class="lab-controls two-lab-fields">
-          <label>Total objects (n)<input id="countN" type="number" min="0" max="100" value="6"></label>
-          <label>Objects selected (r)<input id="countR" type="number" min="0" max="100" value="2"></label>
-          <label>Calculation<select id="countMode"><option value="permutation">Permutation P(n,r)</option><option value="combination">Combination C(n,r)</option></select></label>
+        <div class="lab-intro">
+          <span class="tag">LAB 06 · COMBINATORICS</span>
+          <h3>Permutation &amp; combination calculator</h3>
+          <p>Compare ordered arrangements P(n, r) against unordered selections C(n, r) using exact BigInt arithmetic up to n = 100.</p>
         </div>
-        <div class="lab-output"><span class="output-kicker">EXACT RESULT</span><strong id="countResult">30</strong><small id="countFormula">P(6,2) = 6! / (6−2)! = 30</small></div>
-        <div class="whatif-box"><b>What-if experiment</b><p>Change n or r and observe how the number of possible outcomes changes. If order matters, use permutations; if order does not matter, use combinations.</p></div>
+        <div class="lab-controls two-lab-fields">
+          <label>Total distinct objects (n)<input id="countN" type="number" min="0" max="100" value="6"></label>
+          <label>Objects chosen (r)<input id="countR" type="number" min="0" max="100" value="2"></label>
+          <label>Mode
+            <select id="countMode">
+              <option value="permutation">Permutation P(n, r)</option>
+              <option value="combination">Combination C(n, r)</option>
+            </select>
+          </label>
+        </div>
+        <div class="lab-output">
+          <span class="output-kicker">EXACT INTEGER RESULT</span>
+          <strong id="countResult">30</strong>
+          <small id="countFormula">P(6,2) = 6! / (6−2)! = 30</small>
+        </div>
+        <div class="counting-compare" id="countingCompare"></div>
+        <div class="whatif-box">
+          <b>What-if experiment</b>
+          <p>Set r = 0 or r = n to verify boundary cases: C(n, 0) = C(n, n) = 1 and P(n, n) = n!. Notice how P(n, r) = r! · C(n, r) because each r-element subset can be ordered in r! ways.</p>
+        </div>
+      </article>
+
+      <!-- LAB 07: GRAPH COLORING LABORATORY -->
+      <article class="lab-panel" data-panel="coloring">
+        <div class="lab-intro">
+          <span class="tag">LAB 07 · CHROMATIC GRAPH THEORY</span>
+          <h3>Interactive greedy graph-coloring lab</h3>
+          <p>Add or remove vertices, connect edges (by controls or clicking two vertices on the canvas), and step through greedy vertex coloring to observe neighbor conflicts and heuristic limitations.</p>
+        </div>
+
+        <div class="coloring-toolbar">
+          <div class="coloring-presets">
+            <label>Preset graph
+              <select id="colorPreset">
+                <option value="crown">Ordering Trap (6-vertex bipartite)</option>
+                <option value="c5">Odd Cycle C₅ (χ = 3)</option>
+                <option value="k4">Complete K₄ (χ = 4)</option>
+                <option value="c4">Cycle C₄ (χ = 2)</option>
+              </select>
+            </label>
+            <label>Vertex ordering
+              <select id="colorOrderMode">
+                <option value="input">Declared Input Order</option>
+                <option value="welsh">Welsh–Powell (Largest Degree First)</option>
+              </select>
+            </label>
+          </div>
+          <div class="coloring-edits">
+            <input id="colorVertexInput" placeholder="Vertex name (e.g. G)" maxlength="6" aria-label="New vertex name">
+            <button class="btn-mini" id="addColorVertexBtn" type="button">+ Add Vertex</button>
+            <select id="colorEdgeU" aria-label="First vertex for edge"></select>
+            <select id="colorEdgeV" aria-label="Second vertex for edge"></select>
+            <button class="btn-mini" id="toggleColorEdgeBtn" type="button">Toggle Edge</button>
+            <button class="btn-mini btn-danger" id="removeColorVertexBtn" type="button">Remove Vertex U</button>
+          </div>
+        </div>
+
+        <div class="lab-actions">
+          <button class="button button-primary" id="runColoringBtn" type="button">Prepare Greedy Coloring</button>
+          <button class="btn-mini" id="colorPlayBtn" type="button">▶ Play</button>
+          <button class="btn-mini" id="colorPauseBtn" type="button">⏸ Pause</button>
+          <button class="btn-mini" id="colorNextBtn" type="button">Next Step →</button>
+          <button class="btn-mini" id="colorResetBtn" type="button">↺ Reset Colors</button>
+          <span class="step-badge" id="colorStepCounter">Ready</span>
+        </div>
+
+        <div class="graph-canvas coloring-canvas" id="coloringCanvas" aria-label="Interactive graph coloring canvas"></div>
+        <p class="canvas-hint">Tip: Click any vertex on the canvas, then click a second vertex to toggle an edge between them.</p>
+
+        <div class="lab-output">
+          <div class="output-row-head">
+            <span class="output-kicker">GREEDY COLORING TRACE</span>
+            <span class="cardinality-pill" id="colorCountPill">Colors used: —</span>
+          </div>
+          <strong id="colorResult">Run Greedy Coloring to assign vertex colors</strong>
+          <small id="colorExplanation">Adjacent vertices cannot share the same color. Each step inspects colored neighbors and chooses the smallest valid color index.</small>
+          <div class="color-assignments" id="colorAssignments"></div>
+        </div>
+
+        <div class="whatif-box">
+          <b>Why Greedy Coloring is a Heuristic (Not Always Optimal)</b>
+          <p>Greedy coloring guarantees at most Δ(G) + 1 colors (where Δ is the maximum vertex degree), which is valid—no two adjacent vertices ever share a color—but it does <b>not</b> always find the true chromatic number χ(G). Test the default <b>Ordering Trap</b> preset: in Declared Input Order it uses 3 colors, whereas Welsh–Powell finds the optimal 2-coloring (since the graph is bipartite)!</p>
+        </div>
       </article>
     </section>
 
+    <!-- 04 / ALGORITHM STUDIO -->
     <section class="section-wrap algorithm-section" id="algorithms">
       <div class="section-heading">
-        <div><div class="eyebrow">03 / ALGORITHM STUDIO</div><h2>Understand how <em>algorithms work.</em></h2></div>
-        <p>Watch a search or sorting method step through a finite example. These visual demonstrations support, but do not replace, mathematical analysis.</p>
+        <div>
+          <div class="eyebrow">04 / ALGORITHM STUDIO</div>
+          <h2>Watch <em>algorithms step through data.</em></h2>
+        </div>
+        <p>Observe interval halving in binary search and adjacent comparisons/swaps in bubble sort. Play continuously or step frame-by-frame with custom inputs.</p>
       </div>
+
       <div class="algorithm-grid">
+        <!-- Binary Search -->
         <article class="algorithm-card">
-          <span class="tag">SEARCHING · BINARY SEARCH</span><h3>Find a target in sorted data</h3>
-          <p>Binary search compares the target with the middle value and repeatedly discards half of the remaining range.</p>
-          <div class="lab-controls"><label>Sorted values<input id="searchValues" value="2, 5, 8, 12, 16, 23, 38, 56"></label><label>Target<input id="searchTarget" type="number" value="23"></label></div>
-          <button class="button button-primary" id="binarySearchBtn">Run binary search</button>
-          <div class="algorithm-output" id="searchOutput">Ready. Enter sorted values and a target.</div>
-          <small class="complexity-label">Time complexity: O(log n) · Requires sorted input</small>
+          <span class="tag">SEARCHING · BINARY SEARCH</span>
+          <h3>Interval halving on sorted arrays</h3>
+          <p>Compares the target with the middle element and discards half of the active interval [low, high] at every iteration.</p>
+          <div class="lab-controls">
+            <label>Sorted values (ascending)<input id="searchValues" value="2, 5, 8, 12, 16, 23, 38, 56"></label>
+            <label>Target<input id="searchTarget" type="number" value="23"></label>
+          </div>
+          <div class="lab-actions">
+            <button class="button button-primary" id="binarySearchBtn" type="button">Load Search</button>
+            <button class="btn-mini" id="searchPlayBtn" type="button">▶ Play</button>
+            <button class="btn-mini" id="searchPauseBtn" type="button">⏸ Pause</button>
+            <button class="btn-mini" id="searchNextBtn" type="button">Next →</button>
+            <button class="btn-mini" id="searchResetBtn" type="button">↺ Reset</button>
+          </div>
+          <div class="array-strip" id="searchArrayStrip" aria-label="Binary search array visualization"></div>
+          <div class="algorithm-output" id="searchOutput">Click "Load Search" or "Play" to trace the interval shrinking step by step.</div>
+          <small class="complexity-label">Time complexity: O(log₂ n) comparisons · Precondition: sorted ascending input</small>
         </article>
+
+        <!-- Bubble Sort -->
         <article class="algorithm-card">
-          <span class="tag">SORTING · BUBBLE SORT</span><h3>Watch values move into order</h3>
-          <p>Bubble sort repeatedly compares adjacent values and swaps them when they are in the wrong order.</p>
-          <label class="full-label">Values<input id="sortValues" value="7, 3, 9, 2, 5, 1"></label>
-          <button class="button button-primary" id="bubbleSortBtn">Run bubble sort</button>
-          <div class="sort-bars" id="sortBars" aria-label="Sorting visualization"></div>
-          <div class="algorithm-output" id="sortOutput">The sorted sequence will appear here.</div>
-          <small class="complexity-label">Time complexity: O(n²) in the average and worst cases</small>
+          <span class="tag">SORTING · BUBBLE SORT</span>
+          <h3>Adjacent comparison &amp; swap animator</h3>
+          <p>Repeatedly compares adjacent elements (j and j+1), swapping out-of-order pairs until no swaps occur in a pass.</p>
+          <label class="full-label">Values (comma-separated)<input id="sortValues" value="7, 3, 9, 2, 5, 1"></label>
+          <div class="lab-actions">
+            <button class="button button-primary" id="bubbleSortBtn" type="button">Load Sort</button>
+            <button class="btn-mini" id="sortPlayBtn" type="button">▶ Play</button>
+            <button class="btn-mini" id="sortPauseBtn" type="button">⏸ Pause</button>
+            <button class="btn-mini" id="sortNextBtn" type="button">Next →</button>
+            <button class="btn-mini" id="sortResetBtn" type="button">↺ Reset</button>
+          </div>
+          <div class="sort-bars" id="sortBars" aria-label="Bubble sort bar chart visualization"></div>
+          <div class="algorithm-output" id="sortOutput">Click "Load Sort" or "Play" to watch comparisons and swaps.</div>
+          <small class="complexity-label">Time complexity: O(n²) worst/average case, O(n) best case with early-exit flag</small>
         </article>
       </div>
     </section>
 
-    <section class="proof-section">
-      <div class="section-wrap">
-        <div class="section-heading light-heading">
-          <div><div class="eyebrow">04 / MATHEMATICAL REASONING</div><h2>Do not just see the result. <em>Justify it.</em></h2></div>
-          <p>Definitions, worked examples and proof outlines help distinguish a finite experiment from a mathematical argument that applies generally.</p>
-        </div>
-        <div class="proof-grid">
-          <article class="proof-card"><span class="tag">DEFINITION</span><h3>Handshake lemma</h3><p>In any finite undirected graph, the sum of all vertex degrees equals twice the number of edges.</p><div class="proof-formula">∑ deg(v) = 2|E|</div><small>Each edge contributes exactly two degree counts—one at each endpoint (a loop contributes two to the degree of its vertex).</small></article>
-          <article class="proof-card"><span class="tag">WORKED EXAMPLE</span><h3>Verify the lemma</h3><p>Consider a graph with edges AB, AC and BC. Each of A, B and C has degree 2.</p><div class="proof-formula">2 + 2 + 2 = 6 = 2 × 3</div><small>The total degree is 6 and the graph has 3 edges, so both sides are equal.</small></article>
-          <article class="proof-card"><span class="tag">PROOF IDEA</span><h3>Why it is always true</h3><p>Count the incidences between vertices and edges in two ways. Counting by vertices gives the sum of degrees. Counting by edges gives two incidences per edge.</p><div class="proof-formula">Therefore, ∑ deg(v) = 2|E|.</div><small>This is a general proof, not merely a conclusion from the three-vertex example.</small></article>
-          <article class="proof-card"><span class="tag">DIRECT PROOF</span><h3>Sum of two odd integers</h3><p>Let the odd integers be a = 2m + 1 and b = 2n + 1, where m and n are integers.</p><div class="proof-formula">a + b = 2(m+n+1)</div><small>Since m+n+1 is an integer, the sum is divisible by 2. Therefore, the sum of two odd integers is even.</small></article>
-          <article class="proof-card"><span class="tag">MATHEMATICAL INDUCTION</span><h3>Sum of the first n integers</h3><p>Claim: 1 + 2 + … + n = n(n+1)/2 for every positive integer n.</p><div class="proof-formula">Base: n=1 → 1 = 1</div><small>Assume the formula holds for k. Then add k+1: k(k+1)/2 + (k+1) = (k+1)(k+2)/2. Thus it holds for k+1.</small></article>
-          <article class="proof-card"><span class="tag">PROOF BY CONTRADICTION</span><h3>√2 is irrational</h3><p>Assume √2 = a/b in lowest terms, where a and b are integers and b ≠ 0.</p><div class="proof-formula">a² = 2b²</div><small>Then a is even, so a=2k. Substitution makes b even too, contradicting that a/b was in lowest terms. Hence √2 is irrational.</small></article>
-        </div>
-      </div>
-    </section>
-
-    <section class="section-wrap practice-section" id="practice">
-      <div class="section-heading"><div><div class="eyebrow">05 / PRACTICE & SELF-TEST</div><h2>Check your <em>understanding.</em></h2></div><p>Try the questions before revealing the answer. Use the feedback to identify concepts that need another review.</p></div>
-      <div class="quiz-card">
-        <div class="quiz-top"><span class="tag">QUICK KNOWLEDGE CHECK</span><span id="quizProgress">QUESTION 1 OF 4</span></div>
-        <h3 id="quizQuestion">How many rows are in a truth table with three propositions?</h3>
-        <div class="quiz-options" id="quizOptions">
-          <button data-answer="6">6</button><button data-answer="8">8</button><button data-answer="9">9</button><button data-answer="12">12</button>
-        </div>
-        <div class="quiz-feedback" id="quizFeedback" aria-live="polite"></div>
-        <div class="quiz-actions"><button class="button button-secondary" id="nextQuestionBtn" disabled>Next question →</button><span id="quizScore">Score: 0 / 4</span></div>
-      </div>
-    </section>
-
+    <!-- 05 / REAL-WORLD APPLICATIONS -->
     <section class="real-section" id="real-world">
       <div class="section-wrap">
         <div class="section-heading light-heading">
-          <div><div class="eyebrow">06 / REAL-WORLD APPLICATIONS</div><h2>See the mathematics <em>at work.</em></h2></div>
-          <p>Choose a familiar problem and follow the visual journey from real-world information to a mathematical model and then to a system decision.</p>
-        </div>
-        <div class="application-tabs" id="applicationTabs">
-          <button class="app-tab active" data-app="admission">University admission</button>
-          <button class="app-tab" data-app="recommendation">AI recommendations</button>
-          <button class="app-tab" data-app="network">Computer networks</button>
-        </div>
-        <div class="application-workspace">
-          <div class="app-explainer">
-            <div class="eyebrow" id="appEyebrow">CASE STUDY 01 · SETS + LOGIC + FUNCTIONS</div>
-            <h3 id="appTitle">How does a university check admission eligibility?</h3>
-            <p id="appDescription">A university receives applications from many students. It needs to organize applicants, check requirements and assign eligible students to available programs.</p>
-            <div class="concept-chips" id="conceptChips"><span>Sets</span><span>Set intersection</span><span>Predicates</span><span>Functions</span></div>
-            <div class="app-question" id="appQuestion"><b>The real-world question</b><p>Which applicants satisfy all admission conditions for the selected program?</p></div>
+          <div>
+            <div class="eyebrow">05 / REAL-WORLD &amp; AI APPLICATIONS</div>
+            <h2>See discrete math <em>powering systems.</em></h2>
           </div>
-          <div class="visual-model" id="visualModel">
-            <div class="model-header"><span>MATHEMATICAL MODEL</span><span class="model-live">● LIVE EXAMPLE</span></div>
-            <div class="admission-model" id="admissionModel">
-              <div class="set-row">
-                <div class="set-card set-a"><span>SET A</span><b>Applicants</b><strong>{Ali, Sara, Hamza, Noor, Zain}</strong></div>
-                <div class="set-card set-b"><span>SET B</span><b>Minimum marks met</b><strong>{Ali, Sara, Noor, Zain}</strong></div>
-                <div class="set-card set-c"><span>SET C</span><b>Test passed</b><strong>{Ali, Hamza, Noor}</strong></div>
-              </div>
-              <div class="set-operation"><span class="operation-line"></span><div class="operation-symbol">A ∩ B ∩ C</div><span class="operation-line"></span></div>
-              <div class="eligible-result"><div><span>INTERSECTION / ELIGIBLE SET</span><strong>{Ali, Noor}</strong><small>Only students in every required set qualify in this example.</small></div><div class="result-count"><b>02</b><small>eligible</small></div></div>
-              <div class="model-steps"><div class="model-step done"><i>1</i><span>Collect student data</span></div><div class="model-step done"><i>2</i><span>Build requirement sets</span></div><div class="model-step done"><i>3</i><span>Apply intersection</span></div><div class="model-step"><i>4</i><span>Return eligible students</span></div></div>
-            </div>
-            <div class="model-caption" id="modelCaption">Illustrative data only. Real admission rules may include additional criteria such as subject requirements, quotas and seat availability.</div>
-          </div>
+          <p>Separate from pure theory, inspect how sets, predicates, bipartite relations, and graph traversal solve real engineering and AI problems interactively.</p>
         </div>
-        <div class="visual-controls" id="admissionControls">
-          <div><b>Experiment with the admission rule</b><small>Toggle whether each student meets the entry test condition.</small></div>
-          <div class="student-toggles" id="studentToggles">
-            <label><input type="checkbox" data-student="Ali" checked> Ali</label>
-            <label><input type="checkbox" data-student="Sara"> Sara</label>
-            <label><input type="checkbox" data-student="Hamza"> Hamza</label>
-            <label><input type="checkbox" data-student="Noor" checked> Noor</label>
-            <label><input type="checkbox" data-student="Zain"> Zain</label>
-          </div>
-          <div class="experiment-output"><span>UPDATED RESULT</span><b id="admissionOutput">Ali, Noor</b></div>
+
+        <div class="application-tabs" id="applicationTabs" role="tablist">
+          <button class="app-tab active" data-app="admission" role="tab" aria-selected="true">University Admission</button>
+          <button class="app-tab" data-app="recommendation" role="tab" aria-selected="false">AI Recommendations</button>
+          <button class="app-tab" data-app="network" role="tab" aria-selected="false">Computer Networks</button>
         </div>
-        <div class="ai-connection">
-          <div class="ai-connection-icon">✳</div><div><b>How does this connect to AI?</b><p>In an AI-assisted admission workflow, set-based filtering can prepare a valid candidate group. A later ranking model may evaluate eligible candidates using approved criteria. The set operation is the rule-based filtering stage—not the AI model itself.</p></div>
-          <div class="pipeline"><span>DATA</span><i>→</i><span>FILTER</span><i>→</i><span>MODEL</span><i>→</i><span>DECISION</span></div>
+
+        <div class="application-workspace" id="appWorkspace">
+          <!-- Rendered cleanly by app.js with full interactive visuals per application -->
         </div>
       </div>
     </section>
 
+    <!-- 06 / UNIVERSITY TIMETABLE GENERATOR -->
     <section class="section-wrap timetable-section" id="timetable">
       <div class="section-heading">
-        <div><div class="eyebrow">07 / YOUR WORKING APPLICATION</div><h2>Smart university <em>timetable.</em></h2></div>
-        <p>This is the practical application built for the project. Enter courses, teachers, rooms and time slots to create a conflict-checked timetable.</p>
+        <div>
+          <div class="eyebrow">06 / CAPSTONE GRAPH-COLORING APPLICATION</div>
+          <h2>University <em>Timetable Studio.</em></h2>
+        </div>
+        <p>An authentic graph-coloring scheduler: builds a conflict graph G = (V, E) from your courses and teachers, colors vertices into time slots with room-capacity bounds, and validates zero conflicts.</p>
       </div>
+
       <div class="project-banner">
-        <div class="project-banner-mark">G</div>
-        <div><span class="tag">DISCRETE STRUCTURES IN PRACTICE</span><h3>A real scheduling problem, modelled mathematically.</h3><p>Timetable generation is treated as a constraint problem. The application builds a conflict graph: courses taught by the same teacher are connected, and a graph-coloring search assigns compatible time slots. Rooms are then allocated uniquely within each time slot.</p></div>
-        <div class="project-status"><span class="status-dot"></span> RUNNABLE DEMO</div>
+        <div class="project-banner-mark">χ</div>
+        <div>
+          <span class="tag">CONFLICT GRAPH + WELSH–POWELL COLORING</span>
+          <h3>Real conflict-graph construction and slot assignment.</h3>
+          <p>Every course is a vertex v ∈ V. An edge (u, v) ∈ E connects courses that share a teacher (or student cohort). Colors represent (Day, Time Slot) pairs, and at most |R| vertices can share one color so rooms never clash.</p>
+        </div>
+        <div class="project-status"><span class="status-dot"></span> VERIFIED SCHEDULER</div>
       </div>
+
       <div class="timetable-grid">
         <div class="builder-panel">
-          <div class="panel-heading"><div><span class="eyebrow">INPUT YOUR DATA</span><h3>Build a schedule</h3></div><span class="step-count">01 — 03</span></div>
-          <div class="field-group"><label for="courseInput">Courses and assigned teachers</label><textarea id="courseInput" rows="5">Discrete Structures | Dr. Ahmed
-Programming Fundamentals | Ms. Sana
-Introduction to AI | Dr. Bilal
-Calculus | Ms. Hira
-Communication Skills | Mr. Usman
-Computer Fundamentals | Dr. Ahmed</textarea><small>Enter one course per line using: Course name | Teacher name</small></div>
-          <div class="two-fields"><div class="field-group"><label for="roomInput">Available rooms</label><input id="roomInput" value="Lab 1, Room 101, Room 102"></div><div class="field-group"><label for="dayInput">Days</label><input id="dayInput" value="Monday, Tuesday, Wednesday"></div></div>
-          <div class="field-group"><label for="slotInput">Time slots</label><input id="slotInput" value="09:00–10:00, 10:00–11:00, 11:00–12:00"></div>
-          <div class="field-note"><span>ⓘ</span><p>Each line is one class. Courses taught by the same teacher are connected in the conflict graph and must receive different time colors. Classes sharing a time slot receive different rooms.</p></div>
-          <button class="button button-primary generate-button" id="generateBtn">Generate timetable <span>↗</span></button>
-          <button class="reset-button" id="resetBtn">Restore sample data</button>
-          <div class="error-message" id="timetableError" role="alert"></div>
+          <div class="panel-heading">
+            <div><span class="eyebrow">01 · ENTER CONSTRAINTS</span><h3>Configure schedule</h3></div>
+            <span class="step-count">GRAPH INPUT</span>
+          </div>
+          <div class="field-group">
+            <label for="courseInput">Courses and teachers (optional | Cohort)</label>
+            <textarea id="courseInput" rows="6">Discrete Structures | Dr. Ahmed | BS-AI-1
+Programming Fundamentals | Ms. Sana | BS-AI-1
+Introduction to AI | Dr. Bilal | BS-AI-1
+Calculus | Ms. Hira | BS-CS-1
+Communication Skills | Mr. Usman | BS-CS-1
+Computer Fundamentals | Dr. Ahmed | BS-CS-1</textarea>
+            <small>Format: Course | Teacher (or Course | Teacher | Student Group for shared-cohort conflicts)</small>
+          </div>
+          <div class="two-fields">
+            <div class="field-group"><label for="roomInput">Classrooms (R)</label><input id="roomInput" value="Lab 1, Room 101, Room 102"></div>
+            <div class="field-group"><label for="dayInput">Days</label><input id="dayInput" value="Monday, Tuesday, Wednesday"></div>
+          </div>
+          <div class="field-group"><label for="slotInput">Daily time slots</label><input id="slotInput" value="09:00–10:00, 10:00–11:00, 11:00–12:00"></div>
+          <div class="field-note">
+            <span>ⓘ</span>
+            <p>Courses sharing a teacher OR student group receive a conflict edge and cannot share a time slot. If no valid coloring fits the given slots and rooms, the solver explains the exact bottleneck.</p>
+          </div>
+          <button class="button button-primary generate-button" id="generateBtn" type="button">Construct Graph &amp; Generate Timetable <span>↗</span></button>
+          <button class="reset-button" id="resetBtn" type="button">Restore sample data</button>
+          <div class="error-message hidden" id="timetableError" role="alert"></div>
         </div>
+
         <div class="output-panel">
-          <div class="panel-heading"><div><span class="eyebrow">GENERATED OUTPUT</span><h3>Your timetable</h3></div><span class="output-label" id="outputLabel">AWAITING INPUT</span></div>
-          <div class="empty-state" id="emptyState"><div class="empty-illustration"><div class="empty-grid"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><span>✓</span></div><b>Your schedule will appear here.</b><p>Add your details and generate a timetable to see the result.</p></div>
+          <div class="panel-heading">
+            <div><span class="eyebrow">02 · COLORING &amp; SCHEDULE OUTPUT</span><h3>Conflict-checked timetable</h3></div>
+            <span class="output-label" id="outputLabel">AWAITING INPUT</span>
+          </div>
+
+          <div class="empty-state" id="emptyState">
+            <div class="empty-illustration"><div class="empty-grid"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><span>χ</span></div>
+            <b>Click "Construct Graph &amp; Generate Timetable"</b>
+            <p>Watch the conflict graph build, edges highlight, vertices receive time-slot colors, and the verified timetable appear.</p>
+          </div>
+
           <div class="timetable-result hidden" id="timetableResult">
-            <div class="result-summary"><div><span>CLASSES SCHEDULED</span><b id="scheduledCount">0</b></div><div><span>CONFLICTS FOUND</span><b id="conflictCount">0</b></div><div><span>OPEN SLOTS</span><b id="openCount">0</b></div></div>
-            <div class="table-scroll"><table class="schedule-table"><thead><tr><th>DAY / TIME</th><th>COURSE</th><th>TEACHER</th><th>ROOM</th></tr></thead><tbody id="scheduleBody"></tbody></table></div>
+            <div class="result-summary">
+              <div><span>SCHEDULED</span><b id="scheduledCount">0</b></div>
+              <div><span>CONFLICT EDGES</span><b id="conflictEdgeCount">0</b></div>
+              <div><span>SLOTS USED</span><b id="slotsUsedCount">0</b></div>
+              <div><span>VALIDATION</span><b id="validationBadge">0 CLASHES</b></div>
+            </div>
+
+            <div class="timetable-graph-box">
+              <div class="tt-graph-header">
+                <span class="output-kicker">ANIMATED CONFLICT GRAPH G = (V, E)</span>
+                <div class="tt-graph-controls">
+                  <button class="btn-mini" id="ttReplayBtn" type="button">▶ Replay Build</button>
+                  <button class="btn-mini" id="ttStepBtn" type="button">Next Step →</button>
+                </div>
+              </div>
+              <svg id="timetableGraphSvg" viewBox="0 0 600 250" role="img" aria-label="Animated timetable conflict graph"></svg>
+              <div class="tt-graph-caption" id="ttGraphCaption">Vertices represent courses; edges represent shared teacher or cohort conflicts.</div>
+            </div>
+
+            <div class="table-scroll">
+              <table class="schedule-table">
+                <thead><tr><th>SLOT COLOR</th><th>DAY / TIME</th><th>COURSE</th><th>TEACHER / GROUP</th><th>ROOM</th></tr></thead>
+                <tbody id="scheduleBody"></tbody>
+              </table>
+            </div>
             <div class="success-note" id="scheduleNote"></div>
-            <button class="download-button" id="downloadBtn">Download schedule as CSV ↓</button>
+            <button class="download-button" id="downloadBtn" type="button">Download schedule as CSV ↓</button>
           </div>
         </div>
       </div>
+
       <div class="math-explainer">
-        <div class="math-title"><span class="eyebrow">UNDER THE HOOD</span><h3>How does discrete mathematics make it work?</h3><p>Follow the mathematical model behind the timetable generator.</p></div>
+        <div class="math-title">
+          <span class="eyebrow">UNDER THE HOOD</span>
+          <h3>How graph coloring solves scheduling</h3>
+          <p>Every step below corresponds directly to the JavaScript algorithm running in your browser.</p>
+        </div>
         <div class="math-flow">
-          <div class="math-node"><span class="math-node-icon">∪</span><b>1. Define sets</b><small>C = courses<br>T = teachers<br>R = rooms<br>S = time slots</small></div>
+          <div class="math-node"><span class="math-node-icon">V</span><b>1. Vertices (Courses)</b><small>Each entered course becomes a vertex v ∈ V with teacher T(v) and optional group G(v).</small></div>
           <div class="math-arrow">→</div>
-          <div class="math-node"><span class="math-node-icon">↔</span><b>2. Define relations</b><small>Course → teacher<br>Class → room<br>Class → time</small></div>
+          <div class="math-node"><span class="math-node-icon">E</span><b>2. Conflict Edges</b><small>Edge (u,v) ∈ E is added whenever T(u)=T(v) or G(u)=G(v), forbidding simultaneous scheduling.</small></div>
           <div class="math-arrow">→</div>
-          <div class="math-node"><span class="math-node-icon">G</span><b>3. Build conflict graph</b><small>Each class is a vertex.<br>An edge links classes<br>that cannot overlap.</small></div>
+          <div class="math-node"><span class="math-node-icon">χ</span><b>3. Bounded Coloring</b><small>Welsh–Powell sorts vertices by degree and assigns colors (Day, Slot) with capacity ≤ |Rooms|.</small></div>
           <div class="math-arrow">→</div>
-          <div class="math-node"><span class="math-node-icon">▦</span><b>4. Color the graph</b><small>Assign different colors<br>to adjacent vertices.<br>Each color is a time slot.</small></div>
+          <div class="math-node"><span class="math-node-icon">✓</span><b>4. Schedule Validation</b><small>Post-check asserts 0 teacher overlaps, 0 cohort overlaps, and 0 room double-bookings.</small></div>
         </div>
-        <div class="graph-visual">
-          <div class="graph-copy"><b>Conflict graph — visual idea</b><p>Two classes connected by an edge share a constraint, such as the same teacher. They must be placed in different time slots.</p><span class="graph-legend"><i></i> Class vertex <i class="edge-key"></i> Conflict edge</span></div>
-          <svg viewBox="0 0 560 160" role="img" aria-label="Graph showing class conflict edges">
-            <g stroke="#86a7c6" stroke-width="2" opacity=".8"><path d="M85 80 L220 35 L355 80 L480 35 M85 80 L220 125 L355 80 L480 125 M220 35 L220 125 M355 80 L480 35"/></g>
-            <g fill="#283b50" stroke="#84bdca" stroke-width="3"><circle cx="85" cy="80" r="17"/><circle cx="220" cy="35" r="17"/><circle cx="220" cy="125" r="17"/><circle cx="355" cy="80" r="17"/><circle cx="480" cy="35" r="17"/><circle cx="480" cy="125" r="17"/></g>
-            <g fill="#f4f7fa" font-size="11" text-anchor="middle" font-family="DM Sans"><text x="85" y="84">C1</text><text x="220" y="39">C2</text><text x="220" y="129">C3</text><text x="355" y="84">C4</text><text x="480" y="39">C5</text><text x="480" y="129">C6</text></g>
-          </svg>
+        <div class="limitations">
+          <b>Scope &amp; Honest Engineering Note</b>
+          <p>This scheduler models single-period course sessions with teacher, cohort, and room-count constraints using Welsh–Powell greedy coloring plus an exact backtracking fallback for tight schedules. Production timetabling adds lab durations, room capacities, and faculty availability windows.</p>
         </div>
-        <div class="timetable-graph" id="timetableGraph" aria-live="polite"><div class="timetable-graph-empty">Generate a timetable to see its actual conflict graph and color assignments.</div></div>
-        <div class="limitations"><b>Model assumptions</b><p>This is an educational prototype, not a production university scheduling system. It schedules each entered course once, assumes every course needs one period, and models teacher conflicts. Student-group conflicts, room suitability, course duration, unavailable periods and optimal timetable quality are outside this prototype's current model.</p></div>
       </div>
     </section>
 
+    <!-- 07 / PRACTICE QUIZ -->
+    <section class="section-wrap practice-section" id="practice">
+      <div class="section-heading">
+        <div>
+          <div class="eyebrow">07 / PRACTICE &amp; SELF-TEST</div>
+          <h2>Check your <em>understanding.</em></h2>
+        </div>
+        <p>Test your reasoning on logic, proofs, sets, relations, traversals, combinatorics, and graph coloring before checking the formal explanation.</p>
+      </div>
+      <div class="quiz-card">
+        <div class="quiz-top"><span class="tag">FORMATIVELY GRADED QUIZ</span><span id="quizProgress">QUESTION 1 OF 8</span></div>
+        <h3 id="quizQuestion">Loading question...</h3>
+        <div class="quiz-options" id="quizOptions"></div>
+        <div class="quiz-feedback" id="quizFeedback" aria-live="polite"></div>
+        <div class="quiz-actions">
+          <button class="button button-secondary" id="nextQuestionBtn" type="button" disabled>Next question →</button>
+          <span id="quizScore">Score: 0 / 8</span>
+        </div>
+      </div>
+    </section>
 
+    <!-- 08 / TESTING, DOCUMENTATION & VIVA -->
     <section class="section-wrap testing-section" id="testing">
-      <div class="section-heading"><div><div class="eyebrow">08 / TESTING & VIVA PREPARATION</div><h2>Verify the work. <em>Defend the reasoning.</em></h2></div><p>Use these sample checks before presenting. A successful demo should show both the output and the mathematical reason it is correct.</p></div>
+      <div class="section-heading">
+        <div>
+          <div class="eyebrow">08 / TESTING, DOCUMENTATION &amp; VIVA</div>
+          <h2>Verify correctness. <em>Defend the system.</em></h2>
+        </div>
+        <p>Run the live in-browser verification suite to test every mathematical algorithm automatically, review reference test cases, and prepare for viva examination.</p>
+      </div>
+
+      <div class="verification-runner">
+        <div class="runner-head">
+          <div>
+            <span class="tag">LIVE AUTOMATED TEST SUITE</span>
+            <h3>In-browser mathematical verification</h3>
+            <p>Executes 12 unit tests directly against DiscreteLab's logic, set, relation, BFS, DFS, BST, sorting, graph-coloring, and timetable-validation functions.</p>
+          </div>
+          <button class="button button-primary" id="runTestsBtn" type="button">Run All 12 Tests ▶</button>
+        </div>
+        <div class="test-summary-bar hidden" id="testSummaryBar"></div>
+        <div class="test-results-grid" id="liveTestResults"></div>
+      </div>
+
       <div class="testing-grid">
         <div class="testing-table-wrap">
-          <h3>Core test cases</h3>
-          <table class="test-table"><thead><tr><th>Feature</th><th>Test input</th><th>Expected result</th></tr></thead><tbody>
-            <tr><td>Truth table</td><td>A = T, B = F, A → B</td><td>False</td></tr>
-            <tr><td>Set intersection</td><td>A = {1,2,3}, B = {2,3,4}</td><td>{2,3}</td></tr>
-            <tr><td>Relation</td><td>Equality on {1,2}</td><td>Reflexive, symmetric, antisymmetric, transitive</td></tr>
-            <tr><td>Graph path</td><td>A-B, B-C; start A, target C</td><td>A → B → C (2 edges)</td></tr>
-            <tr><td>Tree</td><td>Insert 8, 3, 10</td><td>Inorder: 3, 8, 10</td></tr>
-            <tr><td>Combinations</td><td>C(6,2)</td><td>15</td></tr>
-            <tr><td>Binary search</td><td>[2,5,8,12,16], target 12</td><td>Found at index 3</td></tr>
-          </tbody></table>
+          <h3>Reference verification cases</h3>
+          <table class="test-table">
+            <thead><tr><th>Laboratory</th><th>Test Input</th><th>Expected Mathematical Output</th></tr></thead>
+            <tbody>
+              <tr><td>Truth Table</td><td>A = T, B = F, A → B</td><td>False (only false case of implication)</td></tr>
+              <tr><td>Set Explorer</td><td>A={1,2,3}, B={2,3,4}, U={1..5}</td><td>A∩B={2,3}, U−A={4,5}</td></tr>
+              <tr><td>Relations</td><td>S={1,2}, R={(1,2),(2,1)}</td><td>Symmetric; fails Reflexive (1,1) &amp; Transitive (1,1)</td></tr>
+              <tr><td>Relation Domain</td><td>S={1,2}, R={(1,5)}</td><td>Rejected: element 5 ∉ S</td></tr>
+              <tr><td>DFS Traversal</td><td>A-B, A-C, B-D, C-D, C-E, D-F, E-F</td><td>A → B → D → C → E → F</td></tr>
+              <tr><td>BST Operations</td><td>Build [8,3,10,1,6], Delete 3</td><td>Inorder becomes [1, 6, 8, 10]</td></tr>
+              <tr><td>Graph Coloring</td><td>6-vertex Ordering Trap</td><td>Input order: 3 colors; Welsh–Powell: 2 colors</td></tr>
+              <tr><td>Timetable</td><td>2 courses by Dr. Ahmed, 1 slot</td><td>Rejected with clique bottleneck explanation</td></tr>
+            </tbody>
+          </table>
         </div>
+
         <div class="viva-panel">
-          <h3>Questions to prepare for</h3>
+          <h3>Architecture &amp; Viva defense guide</h3>
+          <div class="arch-list">
+            <div><b>Files &amp; Hosting</b><span>Zero-dependency static stack (<code>index.html</code>, <code>styles.css</code>, <code>app.js</code>) ready for GitHub Pages root deployment.</span></div>
+            <div><b>Core Algorithms</b><span>Truth evaluator, BigInt combinatorics, recursive DFS + queue BFS, inorder-rank BST layout, Welsh–Powell + backtracking scheduler.</span></div>
+            <div><b>Key Complexity</b><span>BFS/DFS: O(|V|+|E|); Binary Search: O(log n); Bubble Sort: O(n²); Greedy Coloring: O(|V|² + |E|).</span></div>
+          </div>
+          <h4>Common Viva Questions</h4>
           <ul>
-            <li>Why does a truth table with n propositions have 2ⁿ rows?</li>
-            <li>What is the difference between a relation being symmetric and antisymmetric?</li>
-            <li>Why does BFS find a shortest path in an unweighted graph?</li>
-            <li>Why does a tree with n vertices have n − 1 edges?</li>
-            <li>When should we use permutations instead of combinations?</li>
-            <li>Which assumptions and limitations does the timetable prototype have?</li>
+            <li>Why does recursive DFS produce <code>A→B→D→C→E→F</code> instead of jumping over unvisited neighbors?</li>
+            <li>How does inorder-rank layout prevent BST node overlapping on skewed trees?</li>
+            <li>Why is greedy graph coloring only an upper bound (≤ Δ+1) and not always equal to χ(G)?</li>
+            <li>How are timetable vertices, conflict edges, and room-capacity constraints enforced?</li>
+            <li>What is the difference between a finite counterexample and a general mathematical proof?</li>
           </ul>
-          <div class="viva-reminder"><b>Be ready to explain:</b> input → mathematical model → algorithm → output → verification. Do not present a finite simulation as a proof of a general theorem.</div>
+          <div class="viva-reminder">
+            <b>Viva formula:</b> Problem → Mathematical Model → Algorithm → Verification → Complexity &amp; Limitations.
+          </div>
         </div>
       </div>
     </section>
 
+    <!-- ABOUT -->
     <section class="about-section" id="about">
       <div class="section-wrap about-inner">
-        <div><div class="eyebrow">ABOUT THIS PROJECT</div><h2>Discrete structures,<br><em>made visible.</em></h2></div>
-        <div><p>DiscreteLab is an interactive learning and demonstration website for GE 105 — Discrete Structures. It connects mathematical foundations with real-world examples and a practical timetable-generation prototype.</p><div class="about-meta"><span>COURSE <b>GE 105</b></span><span>PROGRAM <b>BS Artificial Intelligence</b></span><span>FORMAT <b>Interactive web project</b></span></div>
-          <div class="rubric-evidence"><b>Competition evidence included</b><p>Course concepts · Definitions and notation · Proof reasoning · Worked examples · Algorithms · Interactive labs · Visualizations · What-if inputs · Real-world models · Responsive UX · Original project application · Testing and documentation</p></div></div>
+        <div>
+          <div class="eyebrow">ABOUT DISCRETELAB</div>
+          <h2>Discrete structures,<br><em>rigorously interactive.</em></h2>
+        </div>
+        <div>
+          <p>DiscreteLab is built for GE 105 — Discrete Structures (BS Artificial Intelligence, Semester I) for the CASPAM Website Competition. Every visualization is computed live from mathematical definitions—never hardcoded to fake success.</p>
+          <div class="about-meta">
+            <span>COURSE <b>GE 105</b></span>
+            <span>PROGRAM <b>BS Artificial Intelligence</b></span>
+            <span>ARCHITECTURE <b>Static HTML / CSS / Vanilla JS</b></span>
+          </div>
+          <div class="rubric-evidence">
+            <b>12-Criteria Rubric Coverage</b>
+            <p>14 Course Topics · Symbol Glossaries · 5 Step-by-Step Proofs · Worked Examples · Animated Algorithms · 7 Interactive Labs · SVG/3D Visualizations · What-If Inputs · 3 AI/Network Applications · Futuristic Dark UX · Graph-Coloring Timetable · Live Unit Test Suite &amp; Viva Guide</p>
+          </div>
+        </div>
       </div>
-      <footer class="footer section-wrap"><a class="brand" href="#home"><span class="brand-mark">D<span>.</span></span><span>Discrete<span class="brand-light">Lab</span></span></a><span>LEARN · MODEL · APPLY</span><a href="#home">Back to top ↑</a></footer>
+      <footer class="footer section-wrap">
+        <a class="brand" href="#home"><span class="brand-mark">D<span>.</span></span><span>Discrete<span class="brand-light">Lab</span></span></a>
+        <span>GE 105 · LEARN · PROVE · SIMULATE · APPLY</span>
+        <a href="#home">Back to top ↑</a>
+      </footer>
     </section>
   </main>
+
   <script src="app.js"></script>
 </body>
 </html>

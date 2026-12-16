@@ -1,62 +1,60 @@
-DISCRETELAB — FINAL COMPETITION VERSION
-GE 105 · Discrete Structures · BS Artificial Intelligence
+DISCRETELAB — FINAL MERGED COMPETITION EDITION
+GE 105 · Discrete Structures · BS Artificial Intelligence (Semester I)
 
-FILES
-- index.html: complete website structure
-- styles.css: responsive styling and selected dark 3D visual theme
-- app.js: interactive labs, algorithms, topic content, quiz and timetable logic
+THIS BUILD COMBINES:
+- The professional Porcelain / Slate / Dusty Blue visual theme from DiscreteLab_Competition_Improved.
+- The richer course content, step-by-step proof workspace, expanded interactive labs, animated algorithms, graph-coloring studio, real-world models, timetable generator, and verification suite from DiscreteLab_Competition_Upgraded.
+- Two additional step-by-step proofs from the Improved edition: sum of two odd integers is even, and the sum of the first n positive integers.
 
-GITHUB PAGES UPLOAD
-1. Download and extract this ZIP.
-2. Open the extracted DiscreteLab_Final folder.
-3. Upload index.html, styles.css and app.js directly into the ROOT of your GitHub repository (not inside another nested folder).
-4. Commit the changes. In GitHub Pages settings, publish from the repository branch/root if it is not already configured.
-5. Open the published site and hard-refresh the page (Ctrl + F5).
+DESIGN THEME
+- Porcelain/light grey page background (#F0F3F5)
+- Slate text and dark section surfaces (#202D3B / #1D2B39)
+- Dusty blue and muted teal accents (#477FAE / #77B8C2)
+- Dark, high-contrast mathematical visualization canvases
+- Responsive layouts and reduced-motion support
 
-FEATURES
-- 14 discrete mathematics topic learning map
-- Truth tables and logic operations
-- Set operations and Venn-style visualization
-- Relation property checker
-- Graph visualization, BFS, DFS and shortest path
-- Binary search tree builder and traversals
-- Permutations and combinations calculator
-- Binary search trace and bubble-sort visualization
-- Mathematical definitions, worked examples and six proof cards: Handshake Lemma, direct proof, induction and contradiction
-- Interactive knowledge-check quiz
-- Real-world models: admission eligibility, recommendations and networks
-- University timetable generator using a teacher-conflict graph, DSATUR-style vertex selection, backtracking graph coloring and room-capacity allocation
-- Testing cases and viva preparation
-- Responsive layout and animated 3D-inspired hero visual
+PROJECT FILES
+- index.html — website structure and all sections
+- styles.css — responsive styling and merged Competition Improved theme
+- app.js — interactive topics, proof engine, labs, algorithms, applications, timetable and verification tests
+- README_GITHUB.txt — deployment and feature guide
+- COMPETITION_TESTING_NOTES.txt — test checklist, known scope and viva notes
 
-MATHEMATICAL CORRECTION
-The test case A = True, B = False for implication A → B correctly expects False.
+FEATURES INCLUDED
+1. 14 structured course topics with definitions, notation, properties, worked examples, misconceptions and applications.
+2. 7 step-by-step mathematical proofs:
+   - Direct proof: square of an odd integer is odd
+   - Proof by contradiction: square root of 2 is irrational
+   - Mathematical induction
+   - Handshake Lemma
+   - Tree edge property (n vertices have n − 1 edges)
+   - Sum of two odd integers is even
+   - Sum of the first n positive integers
+3. 7 interactive mathematical laboratories:
+   - Truth tables and animated logic gates
+   - Set operations and Venn explorer
+   - Relation properties, counterexamples, digraph and matrix
+   - BFS, DFS and shortest-path simulator
+   - Binary Search Tree visualizer
+   - Permutations and combinations
+   - Interactive graph-coloring lab
+4. Animated binary search and bubble sort studio.
+5. Three interactive real-world application models.
+6. University timetable studio using a conflict graph and graph coloring.
+7. Quiz, in-browser verification suite, testing guidance and viva preparation.
 
-IMPORTANT SCOPE NOTE
-The timetable is an educational prototype, not a production university scheduling system. Each entered course is scheduled once and needs one period. The conflict graph currently models shared teachers; room capacity is enforced by limiting the number of courses assigned to each time color. Student-group conflicts, room suitability, course duration, unavailable periods and timetable-quality optimization are not currently modeled. Check the 14-topic learning sequence against the official GE 105 outline and your instructor's guidance before submission.
+GITHUB PAGES DEPLOYMENT
+1. Extract this ZIP.
+2. Upload index.html, styles.css, app.js and the documentation files directly into the ROOT of your GitHub repository.
+3. Make sure the files are not inside an extra nested folder.
+4. In GitHub, open Settings → Pages and publish from your chosen branch and root folder.
+5. Open the published website and hard-refresh with Ctrl + F5.
 
-TESTING
-JavaScript syntax is checked before delivery. Also test each interactive feature in your browser after uploading, because browser/device behavior and GitHub Pages configuration can differ.
+LOCAL PREVIEW
+You can open index.html directly in a modern browser. For the closest deployment check, also test the published GitHub Pages URL.
 
-
-LATEST UI REFINEMENTS
-- Improved truth-table contrast for readable values on dark rows.
-- Adjusted the animated 3D hero artwork to remain inside its responsive layout.
-- Quick concept check now reveals a topic-specific answer when EXPLORE is clicked.
-- Sticky header underlines the navigation link for the section currently in view.
-
-
-COMPETITION REFINEMENTS IN THIS BUILD
-- Corrected DFS so vertices are marked visited when popped from the stack; converging paths no longer prematurely alter the traversal order.
-- Added validation that every ordered-pair element belongs to the relation's declared set.
-- Added a universal-set check when calculating a set complement.
-- Reworked the timetable prototype to construct an explicit conflict graph and color it using a DSATUR-style vertex-selection heuristic with backtracking. Each color represents a day/time period; room capacity limits how many non-conflicting courses can share that period.
-- Added a generated conflict-graph visualization with course vertices, teacher-conflict edges and time-color assignments.
-- Improved the tree layout using in-order horizontal positions so sparse and unbalanced trees are less likely to overlap.
-- Added direct proof, mathematical induction and proof-by-contradiction examples.
-- Added restrained depth, hover, glow and motion effects plus reduced-motion support.
-
-VERIFICATION NOTE
-- `node --check app.js` passes.
-- HTML references to the local CSS and JavaScript files were checked.
-- Automated browser interaction testing could not be completed in the current execution environment. Before competition submission, test all labs and the timetable in Chrome/Edge, including invalid inputs and mobile widths.
+IMPORTANT
+- This is a browser-based educational demonstration, not a production timetable optimization system.
+- Run the in-browser verification suite and the manual checks in COMPETITION_TESTING_NOTES.txt before competition submission.
+- Confirm the final website on desktop and mobile after deployment.
+- Be prepared to explain each algorithm, its inputs, constraints and limitations during the viva.
