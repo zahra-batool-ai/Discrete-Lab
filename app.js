@@ -707,34 +707,6 @@
         { stmt: "By the inductive hypothesis, |E(T₁)| = n₁ − 1 and |E(T₂)| = n₂ − 1. Restoring e gives |E| = (n₁ − 1) + (n₂ − 1) + 1 = n − 1.", why: "Disjoint edge sets of T₁, T₂ plus the single removed edge e partition E." }
       ],
       conclusion: "By strong induction, every n-vertex tree has exactly n − 1 edges. Q.E.D."
-    },
-    oddsum: {
-      tag: "PROOF 06 · DIRECT PROOF",
-      title: "The sum of two odd integers is even",
-      given: "Let a and b be arbitrary odd integers.",
-      prove: "a + b is an even integer.",
-      principle: "Use the definition of an odd integer: every odd integer can be written as 2k + 1 for some k ∈ ℤ.",
-      steps: [
-        { stmt: "Since a and b are odd, there exist integers m and n such that a = 2m + 1 and b = 2n + 1.", why: "Definition of odd integers." },
-        { stmt: "Add the two expressions: a + b = (2m + 1) + (2n + 1).", why: "Substitution of the equivalent expressions for a and b." },
-        { stmt: "Rearrange: a + b = 2m + 2n + 2 = 2(m + n + 1).", why: "Factor out the common factor 2." },
-        { stmt: "Because integers are closed under addition, m + n + 1 is an integer.", why: "Closure property of the integers under addition." }
-      ],
-      conclusion: "The sum has the form 2k for an integer k = m + n + 1. Therefore a + b is even. Q.E.D."
-    },
-    sumfirstn: {
-      tag: "PROOF 07 · MATHEMATICAL INDUCTION",
-      title: "Sum of the first n positive integers",
-      given: "Let P(n) be the statement 1 + 2 + … + n = n(n + 1)/2, for n ≥ 1.",
-      prove: "P(n) is true for every positive integer n.",
-      principle: "Mathematical induction: prove a base case, then prove P(k) ⇒ P(k + 1).",
-      steps: [
-        { stmt: "Base case: for n = 1, the left side is 1 and the right side is 1(2)/2 = 1.", why: "Both sides are equal, so P(1) is true." },
-        { stmt: "Inductive hypothesis: assume P(k) is true, so 1 + 2 + … + k = k(k + 1)/2.", why: "This is the assumption used to establish the next case." },
-        { stmt: "Add k + 1 to both sides: 1 + 2 + … + k + (k + 1) = k(k + 1)/2 + (k + 1).", why: "The next partial sum is obtained by adding its next term." },
-        { stmt: "Factor: k(k + 1)/2 + (k + 1) = (k + 1)(k/2 + 1) = (k + 1)(k + 2)/2.", why: "Algebraic simplification gives the required formula for k + 1." }
-      ],
-      conclusion: "P(1) is true and P(k) implies P(k + 1). Therefore, by mathematical induction, the formula holds for every positive integer n. Q.E.D."
     }
   };
 
