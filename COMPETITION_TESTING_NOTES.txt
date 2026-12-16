@@ -1,0 +1,36 @@
+DISCRETELAB — FINAL COMPETITION TESTING NOTES
+
+Code-level check performed for this merged package
+1. JavaScript syntax validation: `node --check app.js` passed.
+2. index.html links to styles.css and app.js.
+3. The Upgraded edition's feature-rich JavaScript and HTML have been retained.
+4. The Competition Improved light theme has been applied to the richer interface.
+5. Two additional step-by-step proofs from the Improved edition have been integrated into the proof tabs and proof data.
+
+Run the in-browser verification suite
+Open the website, scroll to the Testing & Viva section, and run the live verification suite. Record the displayed pass/fail results. Do not claim that all tests passed unless the page reports that result.
+
+Manual checks before submission
+- Truth tables: check AND, OR, XOR, implication and biconditional for all input pairs.
+- Sets: test union, intersection, difference, symmetric difference and complement; include an element outside the universal set.
+- Relations: test reflexive, symmetric, antisymmetric and transitive relations; try an ordered pair containing an element outside the declared set.
+- Graph traversal: test BFS, DFS and shortest path on connected and disconnected graphs; compare the animation with the displayed order.
+- Trees: test balanced, left-skewed and right-skewed trees; insert, search and delete values; test duplicate handling.
+- Counting: test r = 0, r = n and invalid r > n.
+- Graph coloring: test a path, a triangle, a disconnected graph and a graph requiring more than two colors. Remember greedy coloring is not guaranteed to find a minimum coloring in every graph.
+- Binary search: test first item, last item, missing target, duplicates and unsorted input.
+- Bubble sort: test already sorted, reverse sorted and duplicate values.
+- Timetable: test repeated teachers, different teachers, one room, multiple rooms, insufficient periods and invalid course entries.
+- CSV export: open the exported file in a spreadsheet application and check its rows.
+- Responsive design: inspect at approximately 1440px, 768px and 390px widths.
+- Browser console: check for runtime errors during each lab interaction.
+
+Timetable model and viva limitations
+- Explain exactly what each graph vertex represents and why an edge is added.
+- Explain how a graph color maps to a time slot and how rooms are assigned.
+- Explain that graph coloring is used to prevent modeled conflicts, not to optimize every real-world timetable preference.
+- Discuss omitted constraints such as student-group conflicts (unless modeled), room suitability, course duration, teacher availability, and schedule-quality optimization.
+- Large graph-coloring searches can be computationally expensive; test realistic small inputs and explain the implementation's safety limits.
+
+Final submission reminder
+A successful syntax check is not the same as complete browser testing. Run the live test suite, manually test each interaction, inspect mobile layouts, and verify the deployed GitHub Pages site before presenting it.
