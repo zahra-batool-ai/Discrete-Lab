@@ -810,14 +810,14 @@
         <filter id="wireGlow"><feGaussianBlur stdDeviation="2.5" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
       </defs>
       <!-- Input wires -->
-      <path d="M 35 55 L 135 55" stroke="${colA}" stroke-width="3.5" fill="none" stroke-linecap="round"/>
-      <path d="M 35 120 L 135 120" stroke="${colB}" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+      <path d="M 49 55 L 148 55" stroke="${colA}" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+      <path d="M 49 120 L 148 120" stroke="${colB}" stroke-width="3.5" fill="none" stroke-linecap="round"/>
       <!-- Output wire -->
-      <path d="M 245 87 L 345 87" stroke="${colOut}" stroke-width="4" fill="none" stroke-linecap="round" filter="url(#wireGlow)"/>
-      <!-- Gate body -->
-      <rect x="135" y="34" width="110" height="106" rx="18" fill="#0c1a33" stroke="${colOut}" stroke-width="2.5"/>
+      <path d="M 232 87 L 329 87" stroke="${colOut}" stroke-width="4" fill="none" stroke-linecap="round" filter="url(#wireGlow)"/>
+      <!-- Compact logic gate body -->
+      <rect x="148" y="51" width="84" height="74" rx="15" fill="#10243d" stroke="${colOut}" stroke-width="2.5"/>
       <text x="190" y="82" text-anchor="middle" fill="#67e8f9" font-family="Space Grotesk, sans-serif" font-size="22" font-weight="700">${safe(op.symbol)}</text>
-      <text x="190" y="106" text-anchor="middle" fill="#94a3b8" font-family="JetBrains Mono, monospace" font-size="11">${safe(op.gate)}</text>
+      <text x="190" y="103" text-anchor="middle" fill="#c3d4e7" font-family="JetBrains Mono, monospace" font-size="10" font-weight="700">${safe(op.gate)}</text>
       <!-- Signal labels -->
       <circle cx="35" cy="55" r="14" fill="${a ? "#064e3b" : "#1e293b"}" stroke="${colA}" stroke-width="2"/>
       <text x="35" y="59" text-anchor="middle" fill="#fff" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700">${a ? "T" : "F"}</text>
@@ -830,9 +830,9 @@
       <circle cx="345" cy="87" r="16" fill="${out ? "#0e7490" : "#4c1d2e"}" stroke="${colOut}" stroke-width="2.5"/>
       <text x="345" y="91" text-anchor="middle" fill="#fff" font-family="JetBrains Mono, monospace" font-size="12" font-weight="700">${out ? "T" : "F"}</text>
       ${!reducedMotion ? `
-        <circle r="4" fill="${colA}"><animateMotion dur="1.1s" repeatCount="indefinite" path="M 48 55 L 135 55"/></circle>
-        <circle r="4" fill="${colB}"><animateMotion dur="1.1s" repeatCount="indefinite" path="M 48 120 L 135 120"/></circle>
-        <circle r="4.5" fill="${colOut}"><animateMotion dur="1.1s" repeatCount="indefinite" path="M 245 87 L 330 87"/></circle>
+        <circle r="4" fill="${colA}"><animateMotion dur="1.1s" repeatCount="indefinite" path="M 48 55 L 148 55"/></circle>
+        <circle r="4" fill="${colB}"><animateMotion dur="1.1s" repeatCount="indefinite" path="M 48 120 L 148 120"/></circle>
+        <circle r="4.5" fill="${colOut}"><animateMotion dur="1.1s" repeatCount="indefinite" path="M 232 87 L 330 87"/></circle>
       ` : ""}
     `;
   }
